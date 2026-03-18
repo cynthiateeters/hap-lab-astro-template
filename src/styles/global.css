@@ -430,6 +430,122 @@ body {
   min-height: 100vh;
 }
 
+/* List styling */
+ul,
+ol {
+  margin: 1rem 0 1.5rem;
+  padding-left: 1.5rem;
+  max-width: var(--readable-width);
+}
+
+ul {
+  list-style: none;
+}
+
+ul li {
+  position: relative;
+  padding-left: 2ch;
+  margin-bottom: 0.6rem;
+  line-height: 1.7;
+}
+
+ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  background: var(--warm-orange);
+  border-radius: 50%;
+}
+
+/* Nested lists */
+ul ul {
+  margin: 0.5rem 0 0.5rem 0.5rem;
+}
+
+ul ul li::before {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+  border: 2px solid var(--soft-orange);
+}
+
+ul ul ul li::before {
+  border-radius: 0;
+  width: 6px;
+  height: 6px;
+  border: none;
+  background: var(--light-brown);
+}
+
+/* Ordered lists */
+ol {
+  list-style: none;
+  counter-reset: list-counter;
+}
+
+ol li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.7;
+  counter-increment: list-counter;
+}
+
+ol li::before {
+  content: counter(list-counter);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--warm-orange);
+  color: var(--cream-white);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tighter lists with .compact class */
+.compact li {
+  margin-bottom: 0.25rem;
+}
+
+/* Demo Banner */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: hsl(210, 40%, 20%);
+  color: hsl(0, 0%, 95%);
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  border-bottom: 2px solid hsl(32, 76%, 63%);
+}
+
+.demo-banner-icon {
+  font-size: 1.1rem;
+}
+
+.demo-banner-link {
+  color: hsl(32, 76%, 63%);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.demo-banner-link:hover {
+  text-decoration: underline;
+}
+
 /* Skip link for keyboard accessibility */
 .skip-link {
   position: absolute;
@@ -1088,15 +1204,6 @@ h4 {
   opacity: 0.5;
 }
 
-.prompt-label {
-  font-size: clamp(0.8rem, 1.5vw, 0.875rem);
-  opacity: 0.8;
-  margin-bottom: 0.5rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-
 .prompt-box ol,
 .prompt-box ul {
   padding-left: 1.5rem;
@@ -1106,6 +1213,14 @@ h4 {
 .prompt-box li {
   margin-bottom: 0.5rem;
   line-height: 1.6;
+}
+
+.prompt-label {
+  font-size: clamp(0.8rem, 1.5vw, 0.875rem);
+  opacity: 0.8;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 /* Interactive Demo */
@@ -1335,6 +1450,8 @@ h4 {
   font-weight: 600;
   transition: all 0.3s ease;
   display: inline-block;
+  text-align: center;
+  margin: auto 0;
 }
 
 .nav-link:hover {
