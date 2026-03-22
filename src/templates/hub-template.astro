@@ -34,7 +34,7 @@ const introContent = `
     avatarImage="https://res.cloudinary.com/cynthia-teeters/image/upload/f_auto,q_auto,w_200,c_limit/v1759495998/[PLACEHOLDER_AVATAR_IMAGE].jpg"
     avatarAlt="[PLACEHOLDER_AVATAR_ALT]"
     introContent={introContent}
-    showIntroImage={true}
+    showIntroImage={false}
     introImage="https://res.cloudinary.com/cynthia-teeters/image/upload/f_auto,q_auto,w_240,c_limit/v1759495998/hap-waving_dgzacg.jpg"
     introImageAlt="HAP waving hello"
     showNavigation={false}
@@ -49,7 +49,7 @@ const introContent = `
         <div class="topic-section">
             <h2>About HAP's Learning Lab</h2>
 
-            <div class="analysis-grid">
+            <div class="analysis-grid analysis-grid--two-col">
                 <div class="analysis-point">
                     <h3>🔬 What I Learned</h3>
                     <p>[PLACEHOLDER_WHAT_LEARNED_1]</p>
@@ -137,6 +137,28 @@ const introContent = `
 
                 </div>
             </nav>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         Reference / Cheat Sheets Section
+         Links to companion cheat sheet pages for each station.
+         Remove this section if your lab does not include cheat sheets.
+         ============================================================ -->
+    <div class="content-container">
+        <section class="content-section">
+            <h2 class="section-heading-centered">Reference</h2>
+            <div class="overview-grid">
+
+                <!-- Cheat Sheet 1 -->
+                <a href="/cheat-sheets/[PLACEHOLDER_CS1_SLUG]/" class="insight-card station-card-link">
+                    <h3>[PLACEHOLDER_CS1_TITLE]</h3>
+                    <p>[PLACEHOLDER_CS1_DESCRIPTION]</p>
+                </a>
+
+                <!-- Add more cheat sheet cards as needed -->
+
+            </div>
         </section>
     </div>
 

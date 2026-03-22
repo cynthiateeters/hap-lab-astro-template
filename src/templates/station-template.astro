@@ -8,6 +8,9 @@
  * 1. Complete the station blueprint (docs/reference-cards/station-blueprint-template.md)
  * 2. Review HAP voice guidelines (docs/reference-cards/hap-voice-card.md)
  * 3. Select HAP poses from the image inventory (.claude/skills/hap-image-validation/)
+ *    Choose poses that match narrative moments: hap-broke-things for confessions,
+ *    hap-brain-explodes for breakthroughs (max 1 per station), hap-celebrating for victories.
+ *    Use /hap-pose or /grace-pose skills to generate new images if the inventory lacks a match.
  *
  * ============================================================
  * LEARNING INTENT (paste from your blueprint):
@@ -71,6 +74,8 @@ const introContent = `
     nextStationTitle="[PLACEHOLDER_NEXT_STATION_TITLE]"
     footerReminder="[PLACEHOLDER_FOOTER_REMINDER - HAP's memorable takeaway]"
     labName="[PLACEHOLDER_LAB_NAME]"
+    cheatSheetUrl="[PLACEHOLDER_CHEAT_SHEET_URL - e.g. /cheat-sheets/station1-commands/ or remove if none]"
+    cheatSheetTitle="[PLACEHOLDER_CHEAT_SHEET_TITLE - e.g. Station 1 Command Reference]"
 >
 
     <!-- ============================================================
