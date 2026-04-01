@@ -6,10 +6,14 @@
  * They use MainLayout (not StationLayout) because they are
  * not stations — they are quick-reference resources.
  *
+ * EXTERNAL LINKS:
+ * All external <a href="https://..."> links MUST include
+ * target="_blank" rel="noopener noreferrer"
+ *
  * TEMPLATE USAGE:
  * 1. Copy to src/pages/cheat-sheets/[topic].astro
  * 2. Replace all [PLACEHOLDER_*] markers
- * 3. Run `npm run build` to verify
+ * 3. Run `bun run build` to verify
  */
 
 // NOTE: When you copy this to src/pages/cheat-sheets/, this import will work correctly
@@ -70,6 +74,14 @@ import CodeBlock from '../../components/CodeBlock.astro';
                 <CodeBlock code={`[PLACEHOLDER_CODE_EXAMPLE]`} lang="bash" />
             </div>
         </div>
+    </section>
+
+    <!-- ============================================================
+         Back Link to Parent Station
+         Update the station number and title for this cheat sheet.
+         ============================================================ -->
+    <section class="content-section">
+        <p><a href="/stations/station[N]/">&larr; Back to Station [N]: [PLACEHOLDER_STATION_TITLE]</a></p>
     </section>
 
 </MainLayout>

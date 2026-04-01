@@ -28,6 +28,12 @@
  * [ ] Reinforcement - Practices a learned concept
  *
  * ============================================================
+ * EXTERNAL LINKS:
+ * ============================================================
+ * All external <a href="https://..."> links MUST include
+ * target="_blank" rel="noopener noreferrer"
+ *
+ * ============================================================
  * TEMPLATE USAGE:
  * ============================================================
  * 1. Copy to src/pages/stations/station[N].astro
@@ -35,7 +41,7 @@
  * 3. Replace all [PLACEHOLDER_*] markers
  * 4. Add content sections inside the StationLayout slot
  * 5. Validate with Claude Skills before committing
- * 6. Run `npm run build` to verify
+ * 6. Run `bun run build` to verify
  *
  * ============================================================
  * CODE BLOCKS:
@@ -56,7 +62,14 @@ import CodeBlock from '../../components/CodeBlock.astro';
 const introContent = `
     <p><strong>Welcome to Station [N]!</strong> [PLACEHOLDER_OPENING_LINE]</p>
     <p class="mt-1">[PLACEHOLDER_HAPS_QUESTION]</p>
+
+    <!-- OPTION A: Station with Prof. Teeters (keep this line) -->
     <p class="mt-1">Prof. Teeters [PLACEHOLDER_PROF_RESPONSE]</p>
+
+    <!-- OPTION B: Station without Prof. Teeters (delete the line above)
+         Not every station needs a mentor moment in the intro.
+         HAP can set the scene alone. -->
+
     <p class="mt-1">[PLACEHOLDER_AHA_MOMENT]</p>
     <p class="mt-1">Let me show you [PLACEHOLDER_TRANSITION]... 🟠</p>
 `;
@@ -129,66 +142,47 @@ const introContent = `
     </section>
 
     <!-- ============================================================
-         SECTION 2: Main Topic
-         The core educational content for this station.
+         CONTENT SECTIONS
+         REPEAT this block for each topic in your station.
+         Most stations need 3-5 content sections. Mix and match the
+         inner elements (analysis-grid, code blocks, callouts) as needed.
          ============================================================ -->
     <section class="content-section">
         <div class="topic-section">
-            <h2>[PLACEHOLDER_SECTION_2_TITLE]</h2>
+            <h2>[PLACEHOLDER_SECTION_TITLE]</h2>
 
-            <p class="mb-2">[PLACEHOLDER_SECTION_2_INTRO]</p>
+            <p class="mb-2">[PLACEHOLDER_SECTION_INTRO]</p>
 
-            <!-- Analysis grid for comparing/contrasting concepts -->
+            <!-- Optional: analysis grid for comparing/contrasting concepts -->
             <div class="analysis-grid">
                 <div class="analysis-point">
-                    <h3>[PLACEHOLDER_POINT_1_TITLE]</h3>
-                    <p>[PLACEHOLDER_POINT_1_CONTENT]</p>
+                    <h3>[PLACEHOLDER_POINT_TITLE]</h3>
+                    <p>[PLACEHOLDER_POINT_CONTENT]</p>
                 </div>
-
-                <div class="analysis-point">
-                    <h3>[PLACEHOLDER_POINT_2_TITLE]</h3>
-                    <p>[PLACEHOLDER_POINT_2_CONTENT]</p>
-                </div>
-
-                <div class="analysis-point">
-                    <h3>[PLACEHOLDER_POINT_3_TITLE]</h3>
-                    <p>[PLACEHOLDER_POINT_3_CONTENT]</p>
-                </div>
-
-                <div class="analysis-point">
-                    <h3>[PLACEHOLDER_POINT_4_TITLE]</h3>
-                    <p>[PLACEHOLDER_POINT_4_CONTENT]</p>
-                </div>
+                <!-- Add more analysis-point divs as needed -->
             </div>
 
-            <!-- HAP note callout -->
+            <!-- Optional: code example box -->
+            <div class="prompt-box">
+                <div class="prompt-label">[PLACEHOLDER_CODE_LABEL]:</div>
+                <CodeBlock code={`[PLACEHOLDER_CODE_EXAMPLE]`} lang="[LANGUAGE]" />
+                <p class="code-comment mt-1">[PLACEHOLDER_CODE_EXPLANATION]</p>
+            </div>
+
+            <!-- Optional: HAP note callout -->
             <div class="hap-note-callout mt-2">
                 <div class="hap-note-content">
                     <h3>🟠 [PLACEHOLDER_CALLOUT_TITLE]:</h3>
                     <p>[PLACEHOLDER_CALLOUT_CONTENT]</p>
                 </div>
             </div>
+
+            <!-- Optional: external resource link
+                 All external links MUST include target="_blank" rel="noopener noreferrer" -->
+            <!-- <a href="https://example.com" target="_blank" rel="noopener noreferrer">[LINK_TEXT]</a> -->
         </div>
     </section>
-
-    <!-- ============================================================
-         SECTION 3: Additional Topic (optional)
-         Add more sections as needed for the station's content.
-         ============================================================ -->
-    <section class="content-section">
-        <div class="topic-section">
-            <h2>[PLACEHOLDER_SECTION_3_TITLE]</h2>
-
-            <p class="mb-2">[PLACEHOLDER_SECTION_3_INTRO]</p>
-
-            <!-- Code example box (if applicable) -->
-            <div class="prompt-box">
-                <div class="prompt-label">[PLACEHOLDER_CODE_LABEL]:</div>
-                <CodeBlock code={`[PLACEHOLDER_CODE_EXAMPLE]`} lang="[LANGUAGE]" />
-                <p class="code-comment mt-1">[PLACEHOLDER_CODE_EXPLANATION]</p>
-            </div>
-        </div>
-    </section>
+    <!-- END repeatable section block -->
 
     <!-- ============================================================
          SECTION: Quick Reference
