@@ -11,10 +11,12 @@ To create a new lab, fork this repository and customize.
 ## Commands
 
 ```bash
-npm run dev        # Start dev server at localhost:4321
-npm run build      # Production build to dist/
-npm run preview    # Preview production build
+bun run dev        # Start dev server at localhost:4321
+bun run build      # Production build to dist/
+bun run preview    # Preview production build
 ```
+
+**Important:** The build toolchain (bun, Astro) must never leak into student-facing teaching content. See `.claude/teaching-content-boundary.md` for the full boundary rules.
 
 ## Architecture
 
@@ -52,16 +54,16 @@ Supported languages: html, css, javascript, json, markdown, bash, text, nunjucks
 2. Copy template to `src/pages/stations/station[N].astro` or `src/pages/cheat-sheets/[topic].astro`
 3. Replace all `[PLACEHOLDER_*]` markers with content
 4. Use `station6-template.astro` for the final station (different structure)
-5. Run `npm run build` to verify
+5. Run `bun run build` to verify
 
 ### Template files
 
-| Template                                   | Purpose                                |
-| ------------------------------------------ | -------------------------------------- |
-| `src/templates/hub-template.astro`         | Landing page → `src/pages/index.astro` |
-| `src/templates/station-template.astro`     | Stations 1-5                           |
-| `src/templates/station6-template.astro`    | Final station (different layout)       |
-| `src/templates/cheat-sheet-template.astro` | Companion reference pages              |
+| Template                                   | Purpose                                             |
+| ------------------------------------------ | --------------------------------------------------- |
+| `src/templates/hub-template.astro`         | Landing page → `src/pages/index.astro`              |
+| `src/templates/station-template.astro`     | Stations 1-5                                        |
+| `src/templates/station6-template.astro`    | Final station (flexible AI collaboration structure) |
+| `src/templates/cheat-sheet-template.astro` | Companion reference pages                           |
 
 ## HAP's voice (critical)
 
@@ -84,6 +86,15 @@ See `docs/reference-cards/hap-voice-card.md` for complete guidelines.
 ## CSS requirements
 
 All colors must use **hsl() format** — never hex or rgb. Use "CSS custom property" terminology, never "CSS variable".
+
+### Available modifier classes
+
+- `.hap-note-callout--grace` — Blue-tinted variant of `.hap-note-callout` for Grace Hopper's precise, technical notes
+- `.challenge-box` — Teal-bordered box for hands-on activities and exercises (used in Station 6 template)
+
+### External links
+
+All external `<a href="https://...">` links must include `target="_blank" rel="noopener noreferrer"`.
 
 ## HAP images
 

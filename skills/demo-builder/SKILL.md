@@ -4,6 +4,8 @@
 
 Provides structure patterns, CSS classes, and JavaScript conventions for building interactive HAP Learning Lab demos. Ensures demos are accessible, performant, and follow HAP design system standards.
 
+**Critical: Teaching content boundary.** Demos are standalone HTML files that students interact with directly. They must use plain HTML, CSS, and JavaScript only. Astro syntax (frontmatter fences, component imports, `set:html`, expression slots) must never appear in demo files. Students see the output of the framework, not the framework itself. See `.claude/teaching-content-boundary.md` for the full boundary rules.
+
 ## When to use this Skill
 
 Use this Skill when:
@@ -25,44 +27,55 @@ Use this Skill when:
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HAP's [Demo Name] - Station [N]</title>
-    <meta name="description" content="[Educational description]">
+    <meta name="description" content="[Educational description]" />
 
     <!-- Favicons (required) -->
-    <link rel="icon" type="image/png" sizes="16x16"
-        href="https://res.cloudinary.com/cynthia-teeters/image/upload/f_png,q_auto,w_16,h_16/v1759596416/hap-favicon-h_gosgur.jpg">
-    <link rel="icon" type="image/png" sizes="32x32"
-        href="https://res.cloudinary.com/cynthia-teeters/image/upload/f_png,q_auto,w_32,h_32/v1759596416/hap-favicon-h_gosgur.jpg">
-    <link rel="apple-touch-icon" sizes="180x180"
-        href="https://res.cloudinary.com/cynthia-teeters/image/upload/f_png,q_auto,w_180,h_180/v1759596416/hap-favicon-h_gosgur.jpg">
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="https://res.cloudinary.com/cynthia-teeters/image/upload/f_png,q_auto,w_16,h_16/v1759596416/hap-favicon-h_gosgur.jpg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="https://res.cloudinary.com/cynthia-teeters/image/upload/f_png,q_auto,w_32,h_32/v1759596416/hap-favicon-h_gosgur.jpg"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://res.cloudinary.com/cynthia-teeters/image/upload/f_png,q_auto,w_180,h_180/v1759596416/hap-favicon-h_gosgur.jpg"
+    />
 
     <!-- HAP Design System (required) -->
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
     <!-- Accessibility skip link (required) -->
     <a href="#main-content" class="sr-only">Skip to main content</a>
 
     <!-- Top navigation (required) -->
     <nav class="page-navigation" aria-label="Demo navigation">
-        <a href="../stations/station[N].html">← Back to Station [N]</a>
-        <span>Demo [N]: [Name]</span>
+      <a href="../stations/station[N].html">← Back to Station [N]</a>
+      <span>Demo [N]: [Name]</span>
     </nav>
 
     <!-- Main content -->
     <main id="main-content">
-        <div class="demo-container">
-            <!-- Demo sections here -->
-        </div>
+      <div class="demo-container">
+        <!-- Demo sections here -->
+      </div>
     </main>
 
     <!-- Bottom navigation (required) -->
     <nav class="page-navigation" aria-label="Demo navigation">
-        <a href="../stations/station[N].html">← Back to Station [N]</a>
-        <a href="../index.html">Return to Hub →</a>
+      <a href="../stations/station[N].html">← Back to Station [N]</a>
+      <a href="../index.html">Return to Hub →</a>
     </nav>
 
     <!-- Screen reader announcements (required if using JavaScript) -->
@@ -70,12 +83,12 @@ Use this Skill when:
 
     <!-- Copyright (required) -->
     <!--
-    HAP™ Educational Content © 2025 Cynthia Teeters. All rights reserved.
+    HAP Educational Content © 2026 Cynthia Teeters. All rights reserved.
     HyBit A. ProtoBot™ (HAP™) character and the apprentice learning methodology are proprietary educational innovations.
     Character concept, teaching methodology, and all written content created by Prof. Cynthia Teeters.
     Visual elements created with AI assistance.
     -->
-</body>
+  </body>
 </html>
 ```
 
@@ -93,36 +106,33 @@ Use this Skill when:
 
 ```html
 <div class="demo-container">
-    <!-- 1. Header -->
-    <header style="text-align: center; margin-bottom: 2rem;">
-        <h1 style="color: hsl(32 62% 47%); margin-bottom: 0.5rem;">
-            HAP's [Demo Name]
-        </h1>
-        <p style="font-size: 1.125rem; color: var(--dark-brown);">
-            [Educational tagline]
-        </p>
-    </header>
+  <!-- 1. Header -->
+  <header style="text-align: center; margin-bottom: 2rem;">
+    <h1 style="color: hsl(32 62% 47%); margin-bottom: 0.5rem;">HAP's [Demo Name]</h1>
+    <p style="font-size: 1.125rem; color: var(--dark-brown);">[Educational tagline]</p>
+  </header>
 
-    <!-- 2. Interactive section -->
-    <section aria-label="[Section purpose]">
-        <!-- Controls and inputs -->
-    </section>
+  <!-- 2. Interactive section -->
+  <section aria-label="[Section purpose]">
+    <!-- Controls and inputs -->
+  </section>
 
-    <!-- 3. Output section -->
-    <section class="output-section" aria-labelledby="output-heading">
-        <h3 id="output-heading">Generated Output</h3>
-        <pre><code id="output" class="language-css"></code></pre>
-        <button id="copy-btn" class="demo-copy-btn"
-                aria-label="Copy code to clipboard">Copy Code</button>
-    </section>
+  <!-- 3. Output section -->
+  <section class="output-section" aria-labelledby="output-heading">
+    <h3 id="output-heading">Generated Output</h3>
+    <pre><code id="output" class="language-css"></code></pre>
+    <button id="copy-btn" class="demo-copy-btn" aria-label="Copy code to clipboard">
+      Copy Code
+    </button>
+  </section>
 
-    <!-- 4. HAP's tips -->
-    <aside class="tips-box" aria-labelledby="tips-heading">
-        <h3 id="tips-heading">🟠 HAP's [Topic] Tips</h3>
-        <ul>
-            <li><strong>Tip title:</strong> Explanation...</li>
-        </ul>
-    </aside>
+  <!-- 4. HAP's tips -->
+  <aside class="tips-box" aria-labelledby="tips-heading">
+    <h3 id="tips-heading">🟠 HAP's [Topic] Tips</h3>
+    <ul>
+      <li><strong>Tip title:</strong> Explanation...</li>
+    </ul>
+  </aside>
 </div>
 ```
 
@@ -140,8 +150,8 @@ Use this Skill when:
 
 ```html
 <div class="preview-grid">
-    <div class="preview-card">Left preview</div>
-    <div class="preview-card">Right preview</div>
+  <div class="preview-card">Left preview</div>
+  <div class="preview-card">Right preview</div>
 </div>
 ```
 
@@ -161,7 +171,7 @@ Use this Skill when:
 
 ```html
 <section class="system-status" aria-label="System status">
-    <p>Your system is: <strong id="mode">VALUE</strong></p>
+  <p>Your system is: <strong id="mode">VALUE</strong></p>
 </section>
 ```
 
@@ -169,8 +179,10 @@ Use this Skill when:
 
 ```html
 <section class="comparison-section" aria-labelledby="heading-id">
-    <h3 id="heading-id">What Changed?</h3>
-    <table class="comparison-table">...</table>
+  <h3 id="heading-id">What Changed?</h3>
+  <table class="comparison-table">
+    ...
+  </table>
 </section>
 ```
 
@@ -178,8 +190,8 @@ Use this Skill when:
 
 ```html
 <section class="output-section" aria-labelledby="code-heading">
-    <h3 id="code-heading">Generated Code</h3>
-    <pre><code id="output" class="language-css"></code></pre>
+  <h3 id="code-heading">Generated Code</h3>
+  <pre><code id="output" class="language-css"></code></pre>
 </section>
 ```
 
@@ -187,10 +199,10 @@ Use this Skill when:
 
 ```html
 <aside class="tips-box" aria-labelledby="tips-heading">
-    <h3 id="tips-heading">🟠 HAP's Tips</h3>
-    <ul>
-        <li><strong>Key point:</strong> Explanation</li>
-    </ul>
+  <h3 id="tips-heading">🟠 HAP's Tips</h3>
+  <ul>
+    <li><strong>Key point:</strong> Explanation</li>
+  </ul>
 </aside>
 ```
 
@@ -199,8 +211,7 @@ Use this Skill when:
 **`.demo-copy-btn`** - Copy to clipboard button
 
 ```html
-<button id="copy-btn" class="demo-copy-btn"
-        aria-label="Copy code to clipboard">Copy Code</button>
+<button id="copy-btn" class="demo-copy-btn" aria-label="Copy code to clipboard">Copy Code</button>
 ```
 
 **`.sample-button`** - Sample button for previews
@@ -213,9 +224,9 @@ Use this Skill when:
 
 ```html
 <div class="status-row" role="list" aria-label="Status indicators">
-    <span class="status success" role="listitem">✓ Success</span>
-    <span class="status warning" role="listitem">⚠ Warning</span>
-    <span class="status error" role="listitem">✕ Error</span>
+  <span class="status success" role="listitem">✓ Success</span>
+  <span class="status warning" role="listitem">⚠ Warning</span>
+  <span class="status error" role="listitem">✕ Error</span>
 </div>
 ```
 
@@ -225,20 +236,20 @@ Use this Skill when:
 
 ```html
 <table class="comparison-table">
-    <thead>
-        <tr>
-            <th scope="col">Element</th>
-            <th scope="col">Before</th>
-            <th scope="col">After</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Background</strong></td>
-            <td><code>old value</code></td>
-            <td><code>new value</code></td>
-        </tr>
-    </tbody>
+  <thead>
+    <tr>
+      <th scope="col">Element</th>
+      <th scope="col">Before</th>
+      <th scope="col">After</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Background</strong></td>
+      <td><code>old value</code></td>
+      <td><code>new value</code></td>
+    </tr>
+  </tbody>
 </table>
 ```
 
@@ -267,13 +278,13 @@ Use this Skill when:
 **Standard DOMContentLoaded structure**:
 
 ```javascript
-document.addEventListener('DOMContentLoaded', () => {
-    // Initialize demo state
-    updateDisplay();
-    generateCode();
+document.addEventListener("DOMContentLoaded", () => {
+  // Initialize demo state
+  updateDisplay();
+  generateCode();
 
-    // Set up event listeners
-    setupEventListeners();
+  // Set up event listeners
+  setupEventListeners();
 });
 ```
 
@@ -283,17 +294,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ```javascript
 function setupEventListeners() {
-    // Input listeners
-    document.getElementById('hue-slider')
-        .addEventListener('input', handleHueChange);
+  // Input listeners
+  document.getElementById("hue-slider").addEventListener("input", handleHueChange);
 
-    // Button listeners
-    document.getElementById('copy-btn')
-        .addEventListener('click', handleCopy);
+  // Button listeners
+  document.getElementById("copy-btn").addEventListener("click", handleCopy);
 
-    // System preference listeners
-    window.matchMedia('(prefers-color-scheme: dark)')
-        .addEventListener('change', handleThemeChange);
+  // System preference listeners
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", handleThemeChange);
 }
 ```
 
@@ -303,40 +311,40 @@ function setupEventListeners() {
 
 ```javascript
 async function handleCopy() {
-    const code = document.getElementById('output').textContent;
-    const btn = document.getElementById('copy-btn');
+  const code = document.getElementById("output").textContent;
+  const btn = document.getElementById("copy-btn");
 
-    try {
-        // Modern clipboard API
-        await navigator.clipboard.writeText(code);
-        btn.classList.add('copied');
-        btn.textContent = 'Copied ✅';
-        btn.disabled = true;
-        announce('Code copied to clipboard');
+  try {
+    // Modern clipboard API
+    await navigator.clipboard.writeText(code);
+    btn.classList.add("copied");
+    btn.textContent = "Copied ✅";
+    btn.disabled = true;
+    announce("Code copied to clipboard");
 
-        setTimeout(() => {
-            btn.classList.remove('copied');
-            btn.textContent = 'Copy Code';
-            btn.disabled = false;
-        }, 3000);
-    } catch (err) {
-        console.error('Copy failed:', err);
+    setTimeout(() => {
+      btn.classList.remove("copied");
+      btn.textContent = "Copy Code";
+      btn.disabled = false;
+    }, 3000);
+  } catch (err) {
+    console.error("Copy failed:", err);
 
-        // Fallback: select the code for manual copy
-        const range = document.createRange();
-        range.selectNodeContents(document.getElementById('output'));
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
+    // Fallback: select the code for manual copy
+    const range = document.createRange();
+    range.selectNodeContents(document.getElementById("output"));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
 
-        btn.textContent = 'Press Ctrl+C';
-        announce('Copy failed. Code is selected - press Ctrl+C to copy manually.');
+    btn.textContent = "Press Ctrl+C";
+    announce("Copy failed. Code is selected - press Ctrl+C to copy manually.");
 
-        setTimeout(() => {
-            btn.textContent = 'Copy Code';
-            selection.removeAllRanges();
-        }, 4000);
-    }
+    setTimeout(() => {
+      btn.textContent = "Copy Code";
+      selection.removeAllRanges();
+    }, 4000);
+  }
 }
 ```
 
@@ -346,16 +354,16 @@ async function handleCopy() {
 
 ```javascript
 function announce(message) {
-    const announcement = document.getElementById('announcement');
-    if (announcement) {
-        announcement.textContent = message;
-    }
+  const announcement = document.getElementById("announcement");
+  if (announcement) {
+    announcement.textContent = message;
+  }
 }
 
 // Usage in event handlers:
-slider.addEventListener('input', (e) => {
-    updateDisplay(e.target.value);
-    announce(`Hue changed to ${e.target.value} degrees`);
+slider.addEventListener("input", (e) => {
+  updateDisplay(e.target.value);
+  announce(`Hue changed to ${e.target.value} degrees`);
 });
 ```
 
@@ -365,22 +373,19 @@ slider.addEventListener('input', (e) => {
 
 ```javascript
 function updateSystemStatus() {
-    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const modeText = isDark ? 'DARK MODE' : 'LIGHT MODE';
-    const modeIcon = isDark ? '🌙' : '🌞';
+  const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const modeText = isDark ? "DARK MODE" : "LIGHT MODE";
+  const modeIcon = isDark ? "🌙" : "🌞";
 
-    document.getElementById('system-mode').textContent = modeText;
-    document.getElementById('mode-icon').textContent = modeIcon;
+  document.getElementById("system-mode").textContent = modeText;
+  document.getElementById("mode-icon").textContent = modeIcon;
 }
 
 // Listen for changes
-window.matchMedia('(prefers-color-scheme: dark)')
-    .addEventListener('change', (e) => {
-        updateSystemStatus();
-        announce(e.matches ?
-            'System switched to dark mode' :
-            'System switched to light mode');
-    });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+  updateSystemStatus();
+  announce(e.matches ? "System switched to dark mode" : "System switched to light mode");
+});
 ```
 
 ### Code generation pattern
@@ -389,11 +394,11 @@ window.matchMedia('(prefers-color-scheme: dark)')
 
 ```javascript
 function generateCSSCode() {
-    const hue = parseInt(document.getElementById('hue').value);
-    const sat = parseInt(document.getElementById('sat').value);
-    const light = parseInt(document.getElementById('light').value);
+  const hue = parseInt(document.getElementById("hue").value);
+  const sat = parseInt(document.getElementById("sat").value);
+  const light = parseInt(document.getElementById("light").value);
 
-    const code = `/* Generated HSL color */
+  const code = `/* Generated HSL color */
 :root {
   --custom-color: hsl(${hue}, ${sat}%, ${light}%);
 }
@@ -402,12 +407,12 @@ function generateCSSCode() {
   background: var(--custom-color);
 }`;
 
-    document.getElementById('output').textContent = code;
+  document.getElementById("output").textContent = code;
 
-    // Syntax highlighting if using Prism.js
-    if (window.Prism) {
-        Prism.highlightElement(document.getElementById('output'));
-    }
+  // Syntax highlighting if using Prism.js
+  if (window.Prism) {
+    Prism.highlightElement(document.getElementById("output"));
+  }
 }
 ```
 
@@ -417,13 +422,13 @@ function generateCSSCode() {
 
 ```javascript
 function handleHueChange(e) {
-    // Sanitize: ensure value is within valid range
-    let hue = parseInt(e.target.value);
-    hue = Math.max(0, Math.min(360, hue));
+  // Sanitize: ensure value is within valid range
+  let hue = parseInt(e.target.value);
+  hue = Math.max(0, Math.min(360, hue));
 
-    // Update display
-    e.target.value = hue; // Correct input if out of range
-    updateDisplay();
+  // Update display
+  e.target.value = hue; // Correct input if out of range
+  updateDisplay();
 }
 ```
 
@@ -434,14 +439,15 @@ function handleHueChange(e) {
 **Navigation landmarks**:
 
 ```html
-<nav class="page-navigation" aria-label="Demo navigation">
+<nav class="page-navigation" aria-label="Demo navigation"></nav>
 ```
 
 **Section labels**:
 
 ```html
 <section aria-label="Interactive controls">
-<section aria-labelledby="heading-id">
+  <section aria-labelledby="heading-id"></section>
+</section>
 ```
 
 **Live regions for dynamic updates**:
@@ -460,8 +466,15 @@ function handleHueChange(e) {
 
 ```html
 <label for="hue-slider">Hue (0-360)</label>
-<input id="hue-slider" type="range" min="0" max="360"
-       aria-valuemin="0" aria-valuemax="360" aria-valuenow="180">
+<input
+  id="hue-slider"
+  type="range"
+  min="0"
+  max="360"
+  aria-valuemin="0"
+  aria-valuemax="360"
+  aria-valuenow="180"
+/>
 ```
 
 ### Keyboard navigation
@@ -475,17 +488,17 @@ function handleHueChange(e) {
 **Example keyboard support**:
 
 ```javascript
-slider.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        slider.value = Math.max(0, parseInt(slider.value) - 1);
-        updateDisplay();
-    }
-    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        slider.value = Math.min(360, parseInt(slider.value) + 1);
-        updateDisplay();
-    }
+slider.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+    e.preventDefault();
+    slider.value = Math.max(0, parseInt(slider.value) - 1);
+    updateDisplay();
+  }
+  if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+    e.preventDefault();
+    slider.value = Math.min(360, parseInt(slider.value) + 1);
+    updateDisplay();
+  }
 });
 ```
 
@@ -509,13 +522,13 @@ slider.addEventListener('keydown', (e) => {
 
 ```javascript
 // After user interaction
-announce('Color updated to hsl(180, 50%, 50%)');
+announce("Color updated to hsl(180, 50%, 50%)");
 
 // After system changes
-announce('System switched to dark mode');
+announce("System switched to dark mode");
 
 // After copy success
-announce('Code copied to clipboard');
+announce("Code copied to clipboard");
 ```
 
 **Hidden decorative content**:
@@ -531,17 +544,13 @@ announce('Code copied to clipboard');
 **❌ WRONG**:
 
 ```html
-<div style="background: hsl(32, 76%, 63%); padding: 20px; margin: 10px;">
-    Content
-</div>
+<div style="background: hsl(32, 76%, 63%); padding: 20px; margin: 10px;">Content</div>
 ```
 
 **✅ CORRECT**:
 
 ```html
-<div class="preview-card">
-    Content
-</div>
+<div class="preview-card">Content</div>
 ```
 
 Use CSS classes from HAP design system. Inline styles acceptable only for:
@@ -554,15 +563,15 @@ Use CSS classes from HAP design system. Inline styles acceptable only for:
 **❌ WRONG**:
 
 ```javascript
-element.style.background = '#E8A557';
-element.style.color = 'rgb(61, 40, 23)';
+element.style.background = "#E8A557";
+element.style.color = "rgb(61, 40, 23)";
 ```
 
 **✅ CORRECT**:
 
 ```javascript
-element.style.background = 'var(--warm-orange)';
-element.style.color = 'var(--dark-brown)';
+element.style.background = "var(--warm-orange)";
+element.style.color = "var(--dark-brown)";
 // OR dynamically generated:
 element.style.background = `hsl(${hue}, ${sat}%, ${light}%)`;
 ```
@@ -573,18 +582,18 @@ element.style.background = `hsl(${hue}, ${sat}%, ${light}%)`;
 
 ```javascript
 navigator.clipboard.writeText(code);
-btn.textContent = 'Copied!';
+btn.textContent = "Copied!";
 ```
 
 **✅ CORRECT**:
 
 ```javascript
 try {
-    await navigator.clipboard.writeText(code);
-    btn.textContent = 'Copied ✅';
+  await navigator.clipboard.writeText(code);
+  btn.textContent = "Copied ✅";
 } catch (err) {
-    console.error('Copy failed:', err);
-    // Provide fallback (text selection)
+  console.error("Copy failed:", err);
+  // Provide fallback (text selection)
 }
 ```
 
@@ -593,18 +602,18 @@ try {
 **❌ WRONG**:
 
 ```javascript
-slider.addEventListener('input', (e) => {
-    updateDisplay(e.target.value);
-    // Screen reader users don't know value changed
+slider.addEventListener("input", (e) => {
+  updateDisplay(e.target.value);
+  // Screen reader users don't know value changed
 });
 ```
 
 **✅ CORRECT**:
 
 ```javascript
-slider.addEventListener('input', (e) => {
-    updateDisplay(e.target.value);
-    announce(`Hue changed to ${e.target.value} degrees`);
+slider.addEventListener("input", (e) => {
+  updateDisplay(e.target.value);
+  announce(`Hue changed to ${e.target.value} degrees`);
 });
 ```
 
@@ -620,8 +629,7 @@ slider.addEventListener('input', (e) => {
 **✅ CORRECT**:
 
 ```html
-<button onclick="copyCode()">Copy</button>
-<a href="#section">Navigate here</a>
+<button onclick="copyCode()">Copy</button> <a href="#section">Navigate here</a>
 ```
 
 ### 6. Missing input validation
@@ -630,8 +638,8 @@ slider.addEventListener('input', (e) => {
 
 ```javascript
 function updateHue(value) {
-    hue = value; // Could be anything
-    generateCode();
+  hue = value; // Could be anything
+  generateCode();
 }
 ```
 
@@ -639,8 +647,8 @@ function updateHue(value) {
 
 ```javascript
 function updateHue(value) {
-    hue = Math.max(0, Math.min(360, parseInt(value) || 0));
-    generateCode();
+  hue = Math.max(0, Math.min(360, parseInt(value) || 0));
+  generateCode();
 }
 ```
 
@@ -653,23 +661,23 @@ var hue = 180;
 var saturation = 50;
 
 function updateColor() {
-    // Variables in global scope
+  // Variables in global scope
 }
 ```
 
 **✅ CORRECT**:
 
 ```javascript
-(function() {
-    let hue = 180;
-    let saturation = 50;
+(function () {
+  let hue = 180;
+  let saturation = 50;
 
-    function updateColor() {
-        // Scoped to IIFE or module
-    }
+  function updateColor() {
+    // Scoped to IIFE or module
+  }
 
-    // Only expose what's needed
-    window.demoAPI = { updateColor };
+  // Only expose what's needed
+  window.demoAPI = { updateColor };
 })();
 ```
 
@@ -817,7 +825,7 @@ function updateColor() {
 
 ---
 
-**Skill version**: 1.0
-**Last updated**: October 2025
+**Skill version**: 1.1
+**Last updated**: April 2026
 **Source**: dark-mode-demo.html + HAP design system standards
 **Related Skills**: accessibility-check, css-standards, hap-voice
