@@ -902,6 +902,16 @@ h4 {
   margin-inline: auto;
 }
 
+/* Grace Hopper callout variant — blue-tinted for precision/technical notes */
+.hap-note-callout--grace {
+  border-color: hsl(210, 50%, 60%);
+  background: linear-gradient(135deg, hsl(210, 40%, 97%) 0%, hsl(210, 35%, 92%) 100%);
+}
+
+.hap-note-callout--grace h3 {
+  color: hsl(210, 45%, 35%);
+}
+
 .hap-note-content p {
   color: var(--medium-brown);
   line-height: 1.6;
@@ -1451,6 +1461,26 @@ h4 {
 
 .warning-box li {
   margin: 0.5rem 0;
+}
+
+/* Challenge box — hands-on activity or exercise prompt */
+.challenge-box {
+  background: linear-gradient(135deg, hsl(168, 30%, 95%) 0%, hsl(168, 25%, 89%) 100%);
+  border: 2px solid var(--teal-accent);
+  border-left: 6px solid var(--teal-accent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.challenge-box h3 {
+  color: var(--dark-brown);
+  margin-bottom: 1rem;
+}
+
+.challenge-box h4 {
+  color: var(--medium-brown);
+  margin-bottom: 0.5rem;
 }
 
 .single-image-container {
