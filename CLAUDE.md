@@ -120,3 +120,18 @@ Omit props for stations that don't need them.
 | `docs/reference-cards/hap-voice-card.md`                | HAP voice quick reference    |
 | `docs/reference-cards/station-blueprint-template.md`    | Pre-writing checklist        |
 | `docs/reference-cards/character-quick-ref.md`           | All three characters         |
+| `docs/build-workflow/pattern-guide-template.md`         | Station 1 pattern decisions  |
+| `docs/build-workflow/multi-model-delegation.md`         | Subagent delegation strategy |
+| `docs/build-workflow/session-recovery.md`               | Multi-session handoff        |
+
+## Postmortem workflow
+
+After each lab build, run a postmortem to improve this template:
+
+1. **During the build:** Note friction in memory-keeper — missing CSS classes, rigid template structures, placeholder gaps
+2. **After the build:** Write `reports/template-postmortem.md` in the lab repo cataloging what worked, what broke, and what the template should have provided
+3. **Backport to template:** Create `reports/template-upgrade-plan.md` with tiered changes (infrastructure gaps, template flexibility, docs, polish) and apply to this repo
+4. **Commit per tier** for clean git history and easy rollback
+5. **Delegation:** CSS and small edits stay in main thread; large rewrites and independent doc files can go to Sonnet worktree agents
+
+See `docs/build-workflow/` for the pattern guide template, delegation strategy, and session recovery protocol.
