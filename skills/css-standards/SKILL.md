@@ -35,7 +35,7 @@ Enforces modern HSL color format and CSS custom properties for all HAP Learning 
 
 ```css
 :root {
-  --warm-orange: #E8A557; /* NEVER use hex */
+  --warm-orange: #e8a557; /* NEVER use hex */
   --teal-accent: rgb(91, 166, 156); /* NEVER use rgb() */
   --shadow-sm: 0 4px 6px rgba(61, 40, 23, 0.06); /* Use hsl() instead */
 }
@@ -51,7 +51,7 @@ Enforces modern HSL color format and CSS custom properties for all HAP Learning 
 
 ### Rule 2: Single source of truth
 
-**All colors MUST be defined in ONE place**: `css/style.css` in the `:root` block (lines 40-100).
+**All colors MUST be defined in ONE place**: `src/styles/global.css` in the `:root` block (lines 40-100).
 
 **✅ CORRECT - Reference custom properties**:
 
@@ -68,12 +68,12 @@ Enforces modern HSL color format and CSS custom properties for all HAP Learning 
 ```css
 .button {
   background: hsl(32, 76%, 63%); /* Define in :root first */
-  color: #FFF8F0; /* Use var(--cream-white) */
-  border: 2px solid #3A7A70; /* Use var(--teal-darker) */
+  color: #fff8f0; /* Use var(--cream-white) */
+  border: 2px solid #3a7a70; /* Use var(--teal-darker) */
 }
 ```
 
-**Exception**: Context-aware color overrides in specific components (e.g., `prism-hap-theme.css`) MAY use local custom properties, but still in `hsl()` format:
+**Exception**: Context-aware color overrides in specific components (e.g., `shiki-hap-theme.css`) MAY use local custom properties, but still in `hsl()` format:
 
 ```css
 .prompt-box {
@@ -176,7 +176,7 @@ Check all color values use CSS custom properties from `:root`:
 
 When adding a NEW color to the design system:
 
-1. **Define in `:root` first** (css/style.css lines 40-100):
+1. **Define in `:root` first** (src/styles/global.css lines 40-100):
 
    ```css
    :root {
@@ -222,7 +222,7 @@ If you find hex codes that need conversion:
 
 ```css
 /* Before */
-background: #E8A557;
+background: #e8a557;
 
 /* After */
 background: var(--warm-orange); /* Defined in :root as hsl(32, 76%, 63%) */
@@ -241,7 +241,7 @@ Before committing ANY CSS file:
 
 **Single source of truth**:
 
-- [ ] All color definitions in `css/style.css` `:root` block
+- [ ] All color definitions in `src/styles/global.css` `:root` block
 - [ ] No duplicate color values (same color defined twice)
 - [ ] Context-aware overrides documented (if any)
 
@@ -326,7 +326,7 @@ When creating templates or demos:
 
 ## CSS custom properties reference
 
-**Complete HAP color system** (see `css/style.css:40-100` for actual values):
+**Complete HAP color system** (see `src/styles/global.css:40-100` for actual values):
 
 **Base colors**:
 
@@ -383,7 +383,7 @@ When creating templates or demos:
 
 - **HSL is mandatory** - No exceptions for hex or rgb()
 - **CSS custom properties are mandatory** - Define once, use everywhere
-- **Single source of truth** - All colors in `css/style.css` `:root` block
+- **Single source of truth** - All colors in `src/styles/global.css` `:root` block
 - **AI will default to hex** - Always reject and convert to hsl()
 - **Modern alpha syntax** - Use `hsl(32, 76%, 63% / 0.5)` not `rgba()`
 - **Contrast ratios matter** - Document all text colors with ratios

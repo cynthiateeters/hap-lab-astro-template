@@ -4,8 +4,6 @@
 
 Provides structure patterns, CSS classes, and JavaScript conventions for building interactive HAP Learning Lab demos. Ensures demos are accessible, performant, and follow HAP design system standards.
 
-**Critical: Teaching content boundary.** Demos are standalone HTML files that students interact with directly. They must use plain HTML, CSS, and JavaScript only. Astro syntax (frontmatter fences, component imports, `set:html`, expression slots) must never appear in demo files. Students see the output of the framework, not the framework itself. See `.claude/teaching-content-boundary.md` for the full boundary rules.
-
 ## When to use this Skill
 
 Use this Skill when:
@@ -53,7 +51,7 @@ Use this Skill when:
     />
 
     <!-- HAP Design System (required) -->
-    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../styles/global.css" />
   </head>
   <body>
     <!-- Accessibility skip link (required) -->
@@ -83,7 +81,7 @@ Use this Skill when:
 
     <!-- Copyright (required) -->
     <!--
-    HAP Educational Content © 2026 Cynthia Teeters. All rights reserved.
+    HAP™ Educational Content © 2025 Cynthia Teeters. All rights reserved.
     HyBit A. ProtoBot™ (HAP™) character and the apprentice learning methodology are proprietary educational innovations.
     Character concept, teaching methodology, and all written content created by Prof. Cynthia Teeters.
     Visual elements created with AI assistance.
@@ -825,7 +823,7 @@ function updateColor() {
 
 ---
 
-**Skill version**: 1.1
-**Last updated**: April 2026
+**Skill version**: 1.0
+**Last updated**: October 2025
 **Source**: dark-mode-demo.html + HAP design system standards
 **Related Skills**: accessibility-check, css-standards, hap-voice

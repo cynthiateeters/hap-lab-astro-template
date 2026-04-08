@@ -7,6 +7,7 @@ Systematic validation of WCAG 2.2 Level AA accessibility compliance BEFORE commi
 ## When to use this Skill
 
 **ALWAYS** use this Skill:
+
 - Before committing ANY HTML file
 - After creating new stations or demos
 - After editing existing HTML content
@@ -23,14 +24,16 @@ Systematic validation of WCAG 2.2 Level AA accessibility compliance BEFORE commi
 Check ALL text meets minimum contrast ratios against backgrounds.
 
 **WCAG AA requirements**:
+
 - Normal text (< 18px): **4.5:1 contrast minimum**
 - Large text (≥18px or ≥14px bold): **3:1 contrast minimum**
 
 **HAP Learning Lab color system** (pre-validated for cream/peach backgrounds):
 
-> **Single source of truth**: All color values are defined in `css/style.css` using `hsl()` format with alpha channel where needed. See `:root` variables (lines 40-100) for actual color values.
+> **Single source of truth**: All color values are defined in `src/styles/global.css` using `hsl()` format with alpha channel where needed. See `:root` variables (lines 40-100) for actual color values.
 
 **Text on cream/peach backgrounds** (`--cream-white`, `--peach-background`):
+
 - [ ] Normal body text uses `--dark-brown` — 9.5:1 contrast ✅
 - [ ] Secondary text uses `--medium-brown` — 5.3:1 contrast ✅
 - [ ] Links/interactive uses `--teal-darker` — 4.5:1 contrast ✅
@@ -38,15 +41,18 @@ Check ALL text meets minimum contrast ratios against backgrounds.
 - [ ] Normal orange text uses `--orange-darkest` — 4.5:1 contrast ✅
 
 **Status indicators**:
+
 - [ ] Success text uses `--success-darker` — 4.5:1 contrast ✅
 - [ ] Error text uses `--error-darker` — 4.5:1 contrast ✅
 
 **Validation tools**:
+
 1. Chrome DevTools → Elements → Accessibility pane (shows contrast ratio)
 2. WebAIM Contrast Checker: https://webaim.org/resources/contrastchecker/
 3. Lighthouse audit (catches contrast issues)
 
 **Common mistakes**:
+
 - ❌ Using base `--warm-orange` for normal text (only 2.7:1 contrast — fails WCAG AA)
 - ❌ Using light colors on light backgrounds
 - ❌ Hardcoding hex or rgb() colors instead of using CSS custom properties
@@ -57,6 +63,7 @@ Check ALL text meets minimum contrast ratios against backgrounds.
 Check page uses proper semantic elements (NOT generic divs).
 
 **Required semantic structure**:
+
 - [ ] `<header>` for page header (NOT `<div class="header">`)
 - [ ] `<nav>` for navigation sections (with `aria-label`)
 - [ ] `<main id="main-content">` for main content (ONE per page)
@@ -66,6 +73,7 @@ Check page uses proper semantic elements (NOT generic divs).
 - [ ] `<aside>` for supplementary content (if applicable)
 
 **Heading hierarchy validation**:
+
 - [ ] ONE `<h1>` per page (page title)
 - [ ] `<h2>` for section headings
 - [ ] `<h3>` for subsection headings
@@ -73,10 +81,12 @@ Check page uses proper semantic elements (NOT generic divs).
 - [ ] NO empty headings (`<h3></h3>`)
 
 **Validation command** (run in DevTools console):
+
 ```javascript
 // Check for empty headings
-Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6'))
-  .filter(h => h.textContent.trim() === '').length
+Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6")).filter(
+  (h) => h.textContent.trim() === "",
+).length;
 // Should return: 0
 ```
 
@@ -85,17 +95,20 @@ Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6'))
 Check all landmarks and navigation have descriptive labels.
 
 **Required ARIA labels**:
+
 - [ ] `<nav aria-label="Page navigation">` — Top station navigation
 - [ ] `<nav aria-label="Bottom navigation">` — Bottom station navigation
 - [ ] `<nav aria-label="Learning stations">` — Hub page stations grid
 - [ ] `<main id="main-content">` — Main content landmark
 
 **Interactive elements**:
+
 - [ ] Buttons have descriptive `aria-label` when icon-only
 - [ ] Links have descriptive text (NOT "click here")
 - [ ] Form inputs have associated `<label>` elements
 
 **Validation check**:
+
 - [ ] All `<nav>` elements have `aria-label`
 - [ ] All interactive elements have accessible names
 - [ ] No generic labels ("Navigation 1", "Section 2")
@@ -105,25 +118,29 @@ Check all landmarks and navigation have descriptive labels.
 Check all interactive elements are keyboard accessible.
 
 **Tab order validation**:
+
 - [ ] Skip link is FIRST element in `<body>`
 - [ ] Tab order follows visual order
 - [ ] ALL interactive elements receive focus
 - [ ] Focus indicator visible on ALL elements
 
 **Skip link requirement** (MUST be first in body):
+
 ```html
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    <!-- Rest of page -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- Rest of page -->
 </body>
 ```
 
 **Main content ID**:
+
 ```html
-<main id="main-content">
+<main id="main-content"></main>
 ```
 
 **Test procedure**:
+
 1. Load page in browser
 2. Press Tab key repeatedly
 3. Verify skip link appears first
@@ -135,17 +152,20 @@ Check all interactive elements are keyboard accessible.
 Check information is NOT conveyed by color alone.
 
 **Requirements**:
+
 - [ ] Success/error states have icons AND color (NOT just green/red)
 - [ ] Links distinguishable from text (underline, bold, or icon)
 - [ ] Interactive elements have text labels (NOT just colored backgrounds)
 - [ ] Charts/graphs have labels AND colors
 
 **Good patterns**:
+
 - ✅ "✅ RIGHT: What I Learned" (checkmark + color + text)
 - ✅ "❌ WRONG: HAP's Old Way" (X + color + text)
 - ✅ Links with underline + color
 
 **Bad patterns**:
+
 - ❌ Red text only for errors (no icon)
 - ❌ Green background only for success (no text/icon)
 - ❌ Color-only status indicators
@@ -155,17 +175,21 @@ Check information is NOT conveyed by color alone.
 Check ALL images have proper alt text and attributes.
 
 **Required image attributes**:
+
 ```html
-<img src="[url]"
-     alt="[Descriptive text]"
-     width="[width]"
-     height="[height]"
-     decoding="async"
-     [loading="lazy"]
-     [fetchpriority="high"]>
+<img
+  src="[url]"
+  alt="[Descriptive text]"
+  width="[width]"
+  height="[height]"
+  decoding="async"
+  [loading="lazy"]
+  [fetchpriority="high"]
+/>
 ```
 
 **Alt text rules**:
+
 - [ ] ALL images have `alt` attribute (required)
 - [ ] Descriptive alt text (NOT "image of...")
 - [ ] Decorative images: `alt=""` (empty, not omitted)
@@ -173,15 +197,17 @@ Check ALL images have proper alt text and attributes.
 - [ ] HAP character: "HAP at his laptop" / "HAP looking excited" (describes expression)
 
 **Image loading optimization**:
+
 - [ ] `width` and `height` attributes present (prevents layout shift)
 - [ ] `decoding="async"` on most images
 - [ ] `loading="lazy"` on below-fold images
 - [ ] `fetchpriority="high"` ONLY on LCP image (HAP avatar)
 
 **Validation**:
+
 ```javascript
 // Check for images without alt
-Array.from(document.querySelectorAll('img')).filter(img => !img.hasAttribute('alt')).length
+Array.from(document.querySelectorAll("img")).filter((img) => !img.hasAttribute("alt")).length;
 // Should return: 0
 ```
 
@@ -190,6 +216,7 @@ Array.from(document.querySelectorAll('img')).filter(img => !img.hasAttribute('al
 Run this checklist before EVERY commit:
 
 **Accessibility fundamentals**:
+
 - [ ] Skip link is first element in body
 - [ ] Main content has `id="main-content"`
 - [ ] All nav elements have `aria-label`
@@ -198,16 +225,19 @@ Run this checklist before EVERY commit:
 - [ ] All images have width/height attributes
 
 **Color and contrast**:
+
 - [ ] All text meets 4.5:1 contrast (or 3:1 for large text)
 - [ ] Using approved HAP color variables for text
 - [ ] No color-only information (always paired with text/icons)
 
 **Semantic HTML**:
+
 - [ ] Using semantic elements (`<header>`, `<nav>`, `<main>`, `<footer>`)
 - [ ] No empty headings
 - [ ] No skipped heading levels
 
 **Keyboard navigation**:
+
 - [ ] Tab through entire page works
 - [ ] Focus indicators visible
 - [ ] All interactive elements reachable by keyboard
@@ -217,6 +247,7 @@ Run this checklist before EVERY commit:
 After passing manual checks, validate with Lighthouse.
 
 **Run Lighthouse audit**:
+
 1. Open page in Chrome
 2. DevTools → Lighthouse tab
 3. Select "Accessibility" category
@@ -225,6 +256,7 @@ After passing manual checks, validate with Lighthouse.
 **Target score**: **100/100** (MANDATORY for all HAP Learning Labs)
 
 **Common Lighthouse issues caught**:
+
 - Insufficient color contrast
 - Missing form labels
 - Missing ARIA labels on landmarks
@@ -234,6 +266,7 @@ After passing manual checks, validate with Lighthouse.
 - Duplicate IDs
 
 **If score < 100**:
+
 1. Review each failed audit
 2. Fix issues in HTML
 3. Re-run Lighthouse
@@ -313,15 +346,17 @@ Run before marking station complete:
 **Before committing, check**:
 
 1. **Semantic HTML**:
+
    ```html
    <div class="hap-note-callout">
-       <img src="[url]" alt="HAP at his laptop" width="100" height="100">
-       <div class="hap-note-content">
-           <h3>HAP's Discovery</h3>
-           <p>When Prof. Teeters showed me...</p>
-       </div>
+     <img src="[url]" alt="HAP at his laptop" width="100" height="100" />
+     <div class="hap-note-content">
+       <h3>HAP's Discovery</h3>
+       <p>When Prof. Teeters showed me...</p>
+     </div>
    </div>
    ```
+
    - ✅ Image has alt text
    - ✅ Image has width/height
    - ✅ Heading has text content

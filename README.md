@@ -17,7 +17,7 @@ HAP's Learning Lab is an educational website format featuring:
 
 ### Prerequisites
 
-- Node.js 18+ installed
+- [Bun](https://bun.sh) installed
 - A code editor (VS Code recommended)
 - Basic familiarity with HTML and CSS
 
@@ -25,16 +25,16 @@ HAP's Learning Lab is an educational website format featuring:
 
 ```bash
 # Install dependencies
-npm install
+bun install
 
 # Start development server
-npm run dev
+bun run dev
 
 # Build for production
-npm run build
+bun run build
 
 # Preview production build
-npm run preview
+bun run preview
 ```
 
 Visit `http://localhost:4321` to see the placeholder page.
@@ -108,13 +108,13 @@ See `docs/reference-cards/hap-voice-card.md` for quick reference.
 
 ## Documentation
 
-| Document | Purpose |
-|----------|---------|
-| `docs/designing-labs/hap-narrative-and-scene-design.md` | Complete narrative guide |
-| `docs/reference-cards/hap-voice-card.md` | HAP voice quick reference |
-| `docs/reference-cards/station-blueprint-template.md` | Pre-writing checklist |
-| `docs/reference-cards/character-quick-ref.md` | All three characters |
-| `src/templates/README.md` | Template usage guide |
+| Document                                                | Purpose                   |
+| ------------------------------------------------------- | ------------------------- |
+| `docs/designing-labs/hap-narrative-and-scene-design.md` | Complete narrative guide  |
+| `docs/reference-cards/hap-voice-card.md`                | HAP voice quick reference |
+| `docs/reference-cards/station-blueprint-template.md`    | Pre-writing checklist     |
+| `docs/reference-cards/character-quick-ref.md`           | All three characters      |
+| `src/templates/README.md`                               | Template usage guide      |
 
 ## Claude Skills
 
@@ -138,7 +138,7 @@ All colors must use HSL format:
 color: hsl(32, 76%, 63%);
 
 /* Wrong - never use */
-color: #E8A557;
+color: #e8a557;
 ```
 
 See `.claude/skills/css-standards/SKILL.md` for details.

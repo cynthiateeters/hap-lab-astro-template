@@ -21,7 +21,7 @@ Before writing ANY station content:
 
 - [ ] Complete station blueprint (`docs/reference-cards/station-blueprint-template.md`)
 - [ ] Review HAP voice guidelines (`docs/reference-cards/hap-voice-card.md`)
-- [ ] Select HAP poses from image inventory (`skills/hap-image-validation/`)
+- [ ] Select HAP poses from image inventory (`.claude/skills/hap-image-validation/`)
 
 ### Step 2: Station structure validation
 
@@ -34,20 +34,24 @@ Use `src/templates/station-template.astro`. Required sections:
 3. **Main content sections** (2-4 topic sections)
 4. **Quick Reference section** (4-6 tip cards)
 
-#### Station 6 (flexible structure with fixed bookends)
+#### Station 6 (fixed structure)
 
-Use `src/templates/station6-template.astro`. Two fixed bookend sections:
+Use `src/templates/station6-template.astro`. Required 12 sections:
 
-- **Section 1 (fixed):** What You'll Learn (3 insight cards + HAP's Confession)
-- **Section 12 (fixed):** Learning Objectives Checklist
+1. What You'll Learn (3 insight cards + confession)
+2. What AI Can and Can't Do
+3. First Specific Topic Example with AI
+4. Second Specific Topic Example with AI
+5. AI for [Topic] Accessibility
+6. Optimizing [Topic] Performance with AI
+7. Try It Yourself: AI [Topic] Challenge
+8. HAP's Rules for Working with AI (6 rules)
+9. Advanced Prompt Strategies
+10. When NOT to Use AI
+11. Quick Reference: AI [Topic] Tasks
+12. Learning Objectives Checklist
 
-Middle sections (2-11) are flexible. Choose an approach based on topic:
-
-**NARRATIVE approach** (scene-based) — use when the topic has a story arc or progression. Build sections around HAP working through a problem, making mistakes, and arriving at insights.
-
-**SURVEY approach** (catalog-based) — use when the topic covers multiple discrete tools, techniques, or concepts. Organize sections around categories or use cases rather than a narrative thread.
-
-Both approaches must include the two fixed bookends. Middle section count and titles should serve the content, not a rigid template.
+**Do not change the section order or remove sections for Station 6.**
 
 ### Step 3: Component usage validation
 
@@ -81,8 +85,6 @@ Both approaches must include the two fixed bookends. Middle section count and ti
 
 #### Intro content pattern
 
-**Option A — with Prof. Teeters** (use when a mentor moment fits naturally):
-
 ```javascript
 const introContent = `
     <p><strong>Welcome to Station [N]!</strong> [HAP's opening - personal story]</p>
@@ -93,22 +95,11 @@ const introContent = `
 `;
 ```
 
-**Option B — without Prof. Teeters** (use when HAP discovers something independently):
-
-```javascript
-const introContent = `
-    <p><strong>Welcome to Station [N]!</strong> [HAP's opening - personal story]</p>
-    <p class="mt-1">[HAP's question or confusion]</p>
-    <p class="mt-1">[HAP's discovery or insight]</p>
-    <p class="mt-1">Let me show you [transition]... 🟠</p>
-`;
-```
-
 **Validation checklist**:
 
 - [ ] Starts with "Welcome to Station [N]!"
 - [ ] Uses HAP's first-person voice throughout
-- [ ] Prof. Teeters reference (optional — not every station needs a mentor moment)
+- [ ] References Prof. Teeters as mentor
 - [ ] Ends with 🟠 emoji
 - [ ] Uses `mt-1` class for paragraph spacing
 
@@ -339,15 +330,15 @@ h1 (page title - in StationLayout) - ONE per page
 
 5. **Hallucinated HAP images**
    - Issue: Using image filenames that don't exist
-   - Fix: Always check `.claude/skills/hap-image-validation/hap-cloudinary-complete-inventory.md`
+   - Fix: Always check `memory-keeper `cloudinary-inventory`channel (run`/hap-inventory` to verify)`
 
 6. **Missing labName prop**
    - Issue: Page title shows generic "Your Learning Lab Topic"
    - Fix: Add `labName="[Your Topic]"` to StationLayout
 
-7. **Wrong Station 6 approach**
-   - Issue: Forcing a rigid section list onto Station 6 regardless of topic
-   - Fix: Choose NARRATIVE (scene-based) or SURVEY (catalog-based) based on content. Keep Section 1 (What You'll Learn) and the final Learning Objectives Checklist as fixed bookends; let middle sections serve the topic.
+7. **Station 6 structure modified**
+   - Issue: Changing section order or removing sections
+   - Fix: Station 6 has fixed 12-section structure - customize content only
 
 8. **Empty headings**
    - Issue: `<h3></h3>` tags with no content
@@ -355,18 +346,16 @@ h1 (page title - in StationLayout) - ONE per page
 
 ## HAP component library reference
 
-| Component            | Class                      | Use case                                               |
-| -------------------- | -------------------------- | ------------------------------------------------------ |
-| Insight cards        | `.insight-card`            | "What You'll Learn" section (3 cards)                  |
-| HAP note callout     | `.hap-note-callout`        | HAP's personal insights/tips/mistakes                  |
-| Warning box          | `.warning-box`             | Wrong vs. Right comparisons                            |
-| Prompt box           | `.prompt-box`              | Code examples with explanation                         |
-| Tip cards            | `.tip-card`                | Quick reference tips (numbered)                        |
-| Analysis grid        | `.analysis-grid`           | Comparing/contrasting concepts                         |
-| Overview grid        | `.overview-grid`           | 3-column grid for cards                                |
-| Intro box            | `.intro-box`               | Introduction text                                      |
-| Grace Hopper callout | `.hap-note-callout--grace` | Blue-tinted variant for Grace Hopper's technical notes |
-| Challenge box        | `.challenge-box`           | Hands-on activities and exercises                      |
+| Component        | Class               | Use case                              |
+| ---------------- | ------------------- | ------------------------------------- |
+| Insight cards    | `.insight-card`     | "What You'll Learn" section (3 cards) |
+| HAP note callout | `.hap-note-callout` | HAP's personal insights/tips/mistakes |
+| Warning box      | `.warning-box`      | Wrong vs. Right comparisons           |
+| Prompt box       | `.prompt-box`       | Code examples with explanation        |
+| Tip cards        | `.tip-card`         | Quick reference tips (numbered)       |
+| Analysis grid    | `.analysis-grid`    | Comparing/contrasting concepts        |
+| Overview grid    | `.overview-grid`    | 3-column grid for cards               |
+| Intro box        | `.intro-box`        | Introduction text                     |
 
 ## Notes
 
@@ -375,11 +364,10 @@ h1 (page title - in StationLayout) - ONE per page
 - HAP's Confession humanizes the learning experience - always include mistakes
 - Code examples should be copy-paste ready (tested and working)
 - Quick reference section helps students remember key points
-- Station 6 uses a flexible middle with two fixed bookends (Section 1: What You'll Learn, final section: Learning Objectives Checklist) — choose NARRATIVE or SURVEY approach based on topic
-- Prof. Teeters appearances in introContent are optional; earn each one rather than inserting by default
+- Station 6 has a fixed structure - don't modify section order
 
 ---
 
-**Skill version**: 3.0
-**Last updated**: April 2026
+**Skill version**: 2.0
+**Last updated**: January 2026
 **Source**: HAP Learning Lab Astro template structure

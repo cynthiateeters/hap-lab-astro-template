@@ -7,6 +7,7 @@ Established testing approaches for HAP Learning Labs. Provides decision matrix f
 ## When to use this Skill
 
 **ALWAYS** use this Skill:
+
 - Before writing ANY test code
 - When user requests testing or validation
 - When choosing between testing tools (DevTools, Node.js, Lighthouse, Playwright)
@@ -21,17 +22,17 @@ Established testing approaches for HAP Learning Labs. Provides decision matrix f
 
 Based on what you're testing, choose the appropriate tool:
 
-| What to test | Tool | Why | Time |
-|--------------|------|-----|------|
-| **Visual appearance** (full pages) | Chrome DevTools MCP (`take_screenshot`) | Full-page screenshots, native Chrome | 3-4 min |
-| **Console errors** (JavaScript) | Chrome DevTools MCP (`list_console_messages`) | Automatic error detection | 2-3 min |
-| **Network requests** (404s, assets) | Chrome DevTools MCP (`list_network_requests`) | See all HTTP requests | 2-3 min |
-| **Performance** (Core Web Vitals) | DevTools MCP or Lighthouse CLI | DevTools MCP preferred, Lighthouse for batch testing | 3-10 min |
-| **Accessibility** (WCAG AA) | DevTools MCP or Lighthouse CLI | DevTools MCP preferred, Lighthouse for batch testing | 2-5 min |
-| **JSON structure** (data files) | Node.js script | Fast, no browser needed | 1 min |
-| **DOM structure** (text-based) | Chrome DevTools MCP (`take_snapshot`) | Lighter than screenshots | 1-2 min |
-| **Interactive elements** (clicks, forms) | Chrome DevTools MCP (`click`, `evaluate_script`) | Simulate user actions | 3-5 min |
-| **Automated regression tests** | Playwright MCP | Full E2E test suites (if needed) | 10+ min setup |
+| What to test                             | Tool                                             | Why                                                  | Time          |
+| ---------------------------------------- | ------------------------------------------------ | ---------------------------------------------------- | ------------- |
+| **Visual appearance** (full pages)       | Chrome DevTools MCP (`take_screenshot`)          | Full-page screenshots, native Chrome                 | 3-4 min       |
+| **Console errors** (JavaScript)          | Chrome DevTools MCP (`list_console_messages`)    | Automatic error detection                            | 2-3 min       |
+| **Network requests** (404s, assets)      | Chrome DevTools MCP (`list_network_requests`)    | See all HTTP requests                                | 2-3 min       |
+| **Performance** (Core Web Vitals)        | DevTools MCP or Lighthouse CLI                   | DevTools MCP preferred, Lighthouse for batch testing | 3-10 min      |
+| **Accessibility** (WCAG AA)              | DevTools MCP or Lighthouse CLI                   | DevTools MCP preferred, Lighthouse for batch testing | 2-5 min       |
+| **JSON structure** (data files)          | Node.js script                                   | Fast, no browser needed                              | 1 min         |
+| **DOM structure** (text-based)           | Chrome DevTools MCP (`take_snapshot`)            | Lighter than screenshots                             | 1-2 min       |
+| **Interactive elements** (clicks, forms) | Chrome DevTools MCP (`click`, `evaluate_script`) | Simulate user actions                                | 3-5 min       |
+| **Automated regression tests**           | Playwright MCP                                   | Full E2E test suites (if needed)                     | 10+ min setup |
 
 **Decision flowchart**:
 
@@ -48,6 +49,7 @@ Based on what you're testing, choose the appropriate tool:
 #### Pattern A: Chrome DevTools MCP testing
 
 **When to use**:
+
 - Visual verification (screenshots)
 - Console error detection
 - Network request analysis
@@ -59,6 +61,7 @@ Based on what you're testing, choose the appropriate tool:
 **Common test scenarios**:
 
 **Scenario 1: Visual smoke test (all pages)**
+
 ```
 Use Chrome DevTools MCP to test all pages at localhost:5500.
 Visit hub and all 6 stations, take full-page screenshots,
@@ -66,6 +69,7 @@ save to reports/screenshots/smoke-test/
 ```
 
 **Claude will**:
+
 1. Create new page with `new_page`
 2. Navigate to each URL with `navigate_page`
 3. Take screenshots with `take_screenshot`
@@ -76,12 +80,14 @@ save to reports/screenshots/smoke-test/
 **Expected time**: 3-4 minutes
 
 **Scenario 2: Console error detection**
+
 ```
 Use Chrome DevTools MCP to check for console errors.
 Visit hub and all 6 stations, report any errors or warnings.
 ```
 
 **Claude will**:
+
 1. Navigate to each page
 2. Call `list_console_messages` for each
 3. Filter for errors and warnings
@@ -91,6 +97,7 @@ Visit hub and all 6 stations, report any errors or warnings.
 **Expected time**: 2-3 minutes
 
 **Scenario 3: Network request analysis**
+
 ```
 Use Chrome DevTools MCP to check all assets load successfully.
 Visit station3.html, list all network requests,
@@ -98,6 +105,7 @@ report any 404s or failed requests.
 ```
 
 **Claude will**:
+
 1. Navigate to page
 2. Call `list_network_requests`
 3. Filter for failed requests (status !== 200)
@@ -109,6 +117,7 @@ report any 404s or failed requests.
 #### Pattern B: Node.js testing (data structures)
 
 **When to use**:
+
 - Validating JSON structure
 - Testing data integrity
 - Fast validation without browser
@@ -116,11 +125,12 @@ report any 404s or failed requests.
 **Setup**: None (Node.js available on system)
 
 **Test pattern**:
+
 ```javascript
 // Validate JSON structure
 node -e "
   const fs = require('fs');
-  const data = JSON.parse(fs.readFileSync('data/hybit-insights.json', 'utf8'));
+  const data = JSON.parse(fs.readFileSync('data/your-data-file.json', 'utf8'));
 
   // Validation checks
   if (!data.allowedParams || !Array.isArray(data.allowedParams)) {
@@ -153,6 +163,7 @@ node -e "
 #### Pattern C: Lighthouse testing
 
 **When to use**:
+
 - Performance validation (target: 99-100/100)
 - Accessibility validation (target: 100/100)
 - Best practices validation (target: 100/100)
@@ -163,6 +174,7 @@ node -e "
 **Test pattern**:
 
 **Single page audit**:
+
 ```bash
 npx lighthouse http://127.0.0.1:5500/stations/station1.html \
   --only-categories=accessibility,performance,best-practices,seo \
@@ -172,11 +184,13 @@ npx lighthouse http://127.0.0.1:5500/stations/station1.html \
 ```
 
 **Batch audit** (all pages):
+
 ```bash
 npm run lh:ci
 ```
 
 **Validation criteria**:
+
 - Performance: ≥99/100 (MANDATORY)
 - Accessibility: 100/100 (MANDATORY)
 - Best Practices: 100/100 (MANDATORY)
@@ -187,11 +201,13 @@ npm run lh:ci
 #### Pattern D: Interactive element testing
 
 **When to use**:
+
 - Testing buttons, sliders, inputs
 - Verifying generated code output
 - Testing clipboard functionality
 
 **Test pattern** (Chrome DevTools MCP):
+
 ```
 Use Chrome DevTools MCP to test the dark-mode-demo.html:
 1. Navigate to localhost:5500/demos/dark-mode-demo.html
@@ -227,6 +243,7 @@ Use Chrome DevTools MCP to test the dark-mode-demo.html:
 **URL**: [Full URL with parameters if applicable]
 
 **Expected behavior**:
+
 - [ ] [Specific expectation 1]
 - [ ] [Specific expectation 2]
 - [ ] [Specific expectation 3]
@@ -252,10 +269,12 @@ Use Chrome DevTools MCP to test the dark-mode-demo.html:
 **Failed**: [N]
 
 **Issues to fix**:
+
 1. [Issue description with file location]
 2. [Issue description with file location]
 
 **Next steps**:
+
 - [ ] Fix failing tests
 - [ ] Re-run test suite
 - [ ] Document fixes
@@ -266,32 +285,38 @@ Use Chrome DevTools MCP to test the dark-mode-demo.html:
 Before marking a feature complete, verify:
 
 **Basic functionality**:
+
 - [ ] Feature works on happy path
 - [ ] Feature works with edge cases
 - [ ] Feature handles errors gracefully
 
 **Browser testing**:
+
 - [ ] No console errors
 - [ ] No network failures (404s)
 - [ ] All assets load successfully
 
 **Visual testing**:
+
 - [ ] Mobile viewport (480px)
 - [ ] Tablet viewport (768px)
 - [ ] Desktop viewport (1024px+)
 
 **Accessibility testing**:
+
 - [ ] Lighthouse accessibility = 100/100
 - [ ] Keyboard navigation works
 - [ ] ARIA labels present
 - [ ] Color contrast meets WCAG AA
 
 **Performance testing**:
+
 - [ ] Lighthouse performance ≥99/100
 - [ ] No layout shift (CLS)
 - [ ] Images optimized (lazy loading)
 
 **Documentation**:
+
 - [ ] Test checklist created
 - [ ] Test results documented
 - [ ] Known issues noted
@@ -299,6 +324,7 @@ Before marking a feature complete, verify:
 ### Step 5: Anti-patterns (DO NOT)
 
 **DO NOT**:
+
 - ❌ Create multiple testing plans for the same feature (causes churn)
 - ❌ Write Playwright test code without consulting decision matrix
 - ❌ Skip documentation of test results
@@ -308,6 +334,7 @@ Before marking a feature complete, verify:
 - ❌ Write brittle tests (tightly coupled to implementation)
 
 **DO**:
+
 - ✅ Choose simplest testing tool that works
 - ✅ Document tests in checklist format
 - ✅ Use Chrome DevTools MCP for most testing (zero setup)
@@ -322,6 +349,7 @@ Before marking a feature complete, verify:
 **Tools**: Chrome DevTools MCP + Node.js
 
 **Steps**:
+
 1. **Validate JSON** (Node.js):
    - Check structure (allowedParams, messages, pageHelp, defaults)
    - Verify all params have messages
@@ -344,6 +372,7 @@ Before marking a feature complete, verify:
 **Tools**: Chrome DevTools MCP
 
 **Steps**:
+
 1. **Visual smoke test**: Screenshot of initial state
 2. **Interactive test**: Click/drag controls, verify output updates
 3. **Generated code test**: Extract code with JavaScript, verify correctness
@@ -356,6 +385,7 @@ Before marking a feature complete, verify:
 **Tools**: Lighthouse + Manual keyboard testing
 
 **Steps**:
+
 1. **Lighthouse audit**: Run with `--only-categories=accessibility`
 2. **Keyboard navigation**: Tab through all interactive elements
 3. **Screen reader** (optional): Test with VoiceOver/NVDA
@@ -367,6 +397,7 @@ Before marking a feature complete, verify:
 **Tools**: Lighthouse
 
 **Steps**:
+
 1. **Lighthouse audit**: Run with `--only-categories=performance`
 2. **Core Web Vitals**:
    - LCP < 2.5s (Largest Contentful Paint)
@@ -378,17 +409,19 @@ Before marking a feature complete, verify:
 ## Example test request
 
 **Good request** (provides clear intent):
+
 ```
-Test the easter egg system on station3.html:
-1. Validate hybit-insights.json structure
-2. Test empty parameter (?hybit)
-3. Test valid parameter (?hybit=color-wheel)
-4. Test invalid parameter (?hybit=testing123)
+Test the interactive demo on station3.html:
+1. Validate data file structure
+2. Test default state (no parameters)
+3. Test valid input
+4. Test invalid input
 5. Check for console errors
-6. Document results in reports/easter-egg-test-results.md
+6. Document results in reports/test-results.md
 ```
 
 **Claude will**:
+
 1. Use Node.js to validate JSON
 2. Use Chrome DevTools MCP for browser testing
 3. Create structured test checklist
@@ -396,9 +429,11 @@ Test the easter egg system on station3.html:
 5. Provide pass/fail summary
 
 **Bad request** (vague):
+
 ```
 Test the easter egg
 ```
+
 - Unclear what to test
 - No tool specified
 - No documentation requirements
@@ -416,5 +451,5 @@ Test the easter egg
 
 **Skill version**: 1.0
 **Last updated**: October 2025
-**Source**: HAP easter-egg testing checklist + Chrome DevTools MCP testing plan
+**Source**: HAP testing checklist + Chrome DevTools MCP testing plan
 **Tools**: Chrome DevTools MCP, Lighthouse, Node.js, Playwright (optional)

@@ -16,7 +16,7 @@ bun run build      # Production build to dist/
 bun run preview    # Preview production build
 ```
 
-**Important:** The build toolchain (bun, Astro) must never leak into student-facing teaching content. See `.claude/teaching-content-boundary.md` for the full boundary rules.
+**Toolchain boundary:** This repo is built and maintained with `bun`. Students read the resulting site but never clone, fork, or build these repos. All builder-facing files (README, CLAUDE.md, package.json scripts, CI configs) use `bun`. Teaching content inside stations — code examples, cheat sheets, demos — uses `npm`/`npx`/`node` when teaching package management. See `.claude/teaching-content-boundary.md` for the full rules.
 
 ## Architecture
 
@@ -85,7 +85,7 @@ See `docs/reference-cards/hap-voice-card.md` for complete guidelines.
 
 ## CSS requirements
 
-All colors must use **hsl() format** — never hex or rgb. Use "CSS custom property" terminology, never "CSS variable".
+All colors must use **hsl() format** — never hex or rgb. Use "CSS custom property" terminology, never "CSS variable". Color definitions live in `src/styles/global.css` `:root` block. See `skills/css-standards/SKILL.md` for full rules.
 
 ### Available modifier classes
 
@@ -98,7 +98,7 @@ All external `<a href="https://...">` links must include `target="_blank" rel="n
 
 ## HAP images
 
-**Never guess image filenames.** Always verify against `skills/hap-image-validation/hap-cloudinary-complete-inventory.md`. Use `/hap-inventory` to check, `/hap-pose` or `/grace-pose` to generate new images.
+**Never guess image filenames.** Run `/hap-inventory` to verify against memory-keeper (`cloudinary-inventory` channel). Use `/hap-inventory sync` to reconcile with Cloudinary. Use `/hap-pose` or `/grace-pose` to generate new images.
 
 ## Heading case conventions
 
@@ -122,6 +122,22 @@ HyBit A. ProtoBot (HAP) character and the apprentice learning methodology are pr
 - **Cheat sheet banner:** Pass `cheatSheetUrl` and `cheatSheetTitle` for companion reference pages. Renders banners at top (eager) and bottom (lazy) of station.
 
 Omit props for stations that don't need them.
+
+## Skills and hooks
+
+This repo includes project-level skills and automated hooks. Read these when working in the relevant domain:
+
+- **`skills/README.md`** — inventory of all skills with change log
+- **`.claude/README.md`** — hook documentation and configuration guide
+
+Key skills to consult:
+
+- `skills/hap-image-validation/SKILL.md` — emotional context mapping, image validation
+- `skills/hap-voice/SKILL.md` — HAP apprentice voice enforcement
+- `skills/station-content/SKILL.md` — station structure and required sections
+- `skills/css-standards/SKILL.md` — hsl() colors, custom property conventions
+- `skills/security-audit/SKILL.md` — OWASP JS security patterns
+- `skills/accessibility-check/SKILL.md` — WCAG 2.2 AA validation
 
 ## Key documentation
 

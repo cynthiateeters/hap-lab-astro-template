@@ -7,6 +7,7 @@ Systematic JavaScript security analysis for educational web projects. Validates 
 ## When to use this Skill
 
 **ALWAYS** use this Skill:
+
 - Before writing ANY new JavaScript
 - After editing existing JavaScript
 - When adding interactive features (demos, calculators, games)
@@ -23,6 +24,7 @@ Systematic JavaScript security analysis for educational web projects. Validates 
 Validate ALL user input and external data sources.
 
 **User input sources to check**:
+
 - [ ] URL parameters (query strings)
 - [ ] Form inputs
 - [ ] localStorage/sessionStorage
@@ -30,23 +32,26 @@ Validate ALL user input and external data sources.
 - [ ] User uploaded files
 
 **Validation requirements**:
+
 - [ ] **Whitelist validation** (NOT blacklist) — Only allow known-good inputs
 - [ ] Type validation — Ensure data matches expected type
 - [ ] Range validation — Check numeric values are within bounds
 - [ ] Format validation — Verify strings match expected patterns
 
-**Good pattern** (whitelist validation from easter-egg.js):
+**Good pattern** (whitelist validation from project JavaScript):
+
 ```javascript
 // Only allow pre-defined parameters
 if (data.allowedParams.includes(hybitParam)) {
-    return getInsightMessage(data, hybitParam);
+  return getInsightMessage(data, hybitParam);
 } else {
-    // Unknown parameter - return safe default
-    return getUnknownMessage(data);
+  // Unknown parameter - return safe default
+  return getUnknownMessage(data);
 }
 ```
 
 **Bad patterns**:
+
 - ❌ Using user input without validation
 - ❌ Blacklist validation ("block these specific values")
 - ❌ Assuming data from JSON is safe
@@ -57,6 +62,7 @@ if (data.allowedParams.includes(hybitParam)) {
 Prevent Cross-Site Scripting by validating HTML insertion methods.
 
 **Dangerous functions** (check for these):
+
 - [ ] `innerHTML` — CAN be safe if content is sanitized
 - [ ] `outerHTML` — CAN be safe if content is sanitized
 - [ ] `document.write()` — ❌ NEVER use
@@ -66,12 +72,14 @@ Prevent Cross-Site Scripting by validating HTML insertion methods.
 - [ ] `setInterval(string, ...)` — ❌ Use function instead
 
 **Safe alternatives**:
+
 - ✅ `textContent` — For text-only content
 - ✅ `createElement()` + `appendChild()` — For structured DOM
 - ✅ Template literals with sanitized data
 - ✅ `innerHTML` with whitelisted, pre-defined content only
 
-**XSS-safe pattern** (from easter-egg.js):
+**XSS-safe pattern** (from project JavaScript):
+
 ```javascript
 // Content comes from pre-defined JSON (whitelisted parameters)
 // NOT from direct user input
@@ -84,13 +92,15 @@ dialog.innerHTML = `
 ```
 
 **XSS-vulnerable pattern** (❌ NEVER do this):
+
 ```javascript
 // WRONG: Direct user input in innerHTML
-const userInput = urlParams.get('message');
+const userInput = urlParams.get("message");
 div.innerHTML = userInput; // ❌ XSS vulnerability!
 ```
 
 **Defense in depth**:
+
 - Only allow specific HTML tags (`<code>`, `<strong>`, `<em>`, `<p>`, `<ul>`, `<li>`)
 - Document allowed tags in data structure
 - Consider DOMPurify library for complex HTML
@@ -100,29 +110,33 @@ div.innerHTML = userInput; // ❌ XSS vulnerability!
 Check for known dangerous JavaScript patterns.
 
 **NEVER use**:
+
 - [ ] `eval()` — Executes arbitrary code
 - [ ] `Function()` constructor — Creates functions from strings
 - [ ] `document.write()` — Deprecated, breaks page after load
 - [ ] `innerHTML` with user input — XSS risk (only safe with sanitization)
 
 **Check regex patterns** (ReDoS risk):
+
 - [ ] Nested quantifiers: `(a+)+` or `(a*)*`
 - [ ] Overlapping alternations: `(a|a)*`
 - [ ] Complex backreferences
 
 **Safe alternatives**:
+
 - Instead of `eval()`: Use JSON.parse() for data, or refactor logic
 - Instead of `Function()`: Define functions normally
 - Instead of `document.write()`: Use DOM manipulation
 
-**Example from easter-egg.js** (native JSON parsing):
+**Example from project JavaScript** (native JSON parsing):
+
 ```javascript
 // SAFE: Native JSON parsing (no eval)
 fetch(jsonPath)
-    .then(response => response.json())
-    .then(data => {
-        initializeEasterEgg(data, hybitParam);
-    });
+  .then((response) => response.json())
+  .then((data) => {
+    initializeEasterEgg(data, hybitParam);
+  });
 ```
 
 ### Step 4: Data source validation
@@ -130,32 +144,34 @@ fetch(jsonPath)
 Validate security of data sources and API calls.
 
 **Check external data sources**:
+
 - [ ] JSON files — Ensure files are under version control
 - [ ] APIs — Validate response structure
 - [ ] CDNs — Use Subresource Integrity (SRI) if possible
 - [ ] User uploads — Never execute uploaded content
 
 **Validation pattern**:
+
 ```javascript
 // Check response is valid before parsing
 fetch(jsonPath)
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Failed to load data');
-        }
-        return response.json();
-    })
-    .then(data => {
-        // Validate data structure
-        if (!data.allowedParams || !Array.isArray(data.allowedParams)) {
-            throw new Error('Invalid data structure');
-        }
-        // Now safe to use data
-    })
-    .catch(error => {
-        console.error('Data loading error:', error);
-        showFallbackMessage(); // Safe fallback
-    });
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error("Failed to load data");
+    }
+    return response.json();
+  })
+  .then((data) => {
+    // Validate data structure
+    if (!data.allowedParams || !Array.isArray(data.allowedParams)) {
+      throw new Error("Invalid data structure");
+    }
+    // Now safe to use data
+  })
+  .catch((error) => {
+    console.error("Data loading error:", error);
+    showFallbackMessage(); // Safe fallback
+  });
 ```
 
 ### Step 5: Browser API security check
@@ -163,35 +179,39 @@ fetch(jsonPath)
 Check secure usage of browser APIs.
 
 **Clipboard API**:
+
 - [ ] Always wrap in try/catch
 - [ ] Handle permission denial gracefully
 - [ ] Never assume success
 - [ ] Provide user feedback
 
 **Good pattern**:
+
 ```javascript
-copyBtn.addEventListener('click', async () => {
-    try {
-        await navigator.clipboard.writeText(codeDisplay.textContent);
-        copyBtn.textContent = 'Copied!';
-        setTimeout(() => {
-            copyBtn.textContent = 'Copy Code';
-        }, 2000);
-    } catch (err) {
-        console.error('Copy failed:', err);
-        copyBtn.textContent = 'Copy failed';
-        // Provide alternative (manual copy)
-    }
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(codeDisplay.textContent);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => {
+      copyBtn.textContent = "Copy Code";
+    }, 2000);
+  } catch (err) {
+    console.error("Copy failed:", err);
+    copyBtn.textContent = "Copy failed";
+    // Provide alternative (manual copy)
+  }
 });
 ```
 
 **localStorage/sessionStorage**:
+
 - [ ] Always wrap in try/catch (can be disabled)
 - [ ] Never store sensitive data
 - [ ] Validate data when reading
 - [ ] Handle quota exceeded errors
 
 **Fetch API**:
+
 - [ ] Always handle network errors
 - [ ] Validate response status
 - [ ] Set reasonable timeouts
@@ -202,18 +222,21 @@ copyBtn.addEventListener('click', async () => {
 Check code follows security best practices.
 
 **Content Security Policy (CSP) compatibility**:
+
 - [ ] No inline event handlers (`onclick="..."`)
 - [ ] Use addEventListener() instead
 - [ ] No inline scripts (move to external .js files)
 - [ ] No `javascript:` URLs
 
 **Error handling**:
+
 - [ ] Never expose sensitive info in error messages
 - [ ] Log errors to console (for debugging)
 - [ ] Show generic messages to users
 - [ ] Provide safe fallbacks
 
 **Code organization**:
+
 - [ ] Minimize use of global variables
 - [ ] Use strict mode (`'use strict';`)
 - [ ] Validate function parameters
@@ -224,27 +247,32 @@ Check code follows security best practices.
 Before committing JavaScript, verify:
 
 **Input validation**:
+
 - [ ] All user input validated with whitelist
 - [ ] URL parameters validated against allowed values
 - [ ] External data structure validated before use
 
 **XSS prevention**:
+
 - [ ] No direct user input in innerHTML
 - [ ] If using innerHTML, content is from pre-defined, whitelisted sources
 - [ ] Documented which HTML tags are allowed
 - [ ] Consider using textContent or createElement() for user content
 
 **Dangerous functions**:
+
 - [ ] No eval() or Function() constructor
 - [ ] No document.write()
 - [ ] No regex with ReDoS risk (nested quantifiers)
 
 **Browser APIs**:
+
 - [ ] Clipboard API wrapped in try/catch
 - [ ] Fetch errors handled gracefully
 - [ ] localStorage/sessionStorage wrapped in try/catch
 
 **Error handling**:
+
 - [ ] All async operations have .catch() or try/catch
 - [ ] Errors logged to console
 - [ ] User sees helpful (not technical) error messages
@@ -255,38 +283,46 @@ Before committing JavaScript, verify:
 Check against OWASP Top 10 for web applications.
 
 **A01:2021 - Broken Access Control**:
+
 - [ ] Client-side code doesn't rely on security (no auth in JavaScript)
 - [ ] Educational code only (no sensitive operations)
 
 **A02:2021 - Cryptographic Failures**:
+
 - [ ] No sensitive data in localStorage
 - [ ] No hardcoded secrets or API keys
 - [ ] No client-side encryption (not needed for educational content)
 
 **A03:2021 - Injection (XSS)**:
+
 - [ ] All user input sanitized before DOM insertion
 - [ ] Whitelist validation used
 - [ ] innerHTML only with pre-defined content
 
 **A05:2021 - Security Misconfiguration**:
+
 - [ ] No verbose error messages to users
 - [ ] Console logging for development only
 - [ ] No debug code in production
 
 **A07:2021 - Identification and Authentication Failures**:
+
 - [ ] N/A for client-side educational code (no auth)
 
 **A08:2021 - Software and Data Integrity Failures**:
+
 - [ ] JSON data files under version control
 - [ ] CDN resources use SRI when possible
 - [ ] No deserialization of untrusted data
 
 **A09:2021 - Security Logging and Monitoring Failures**:
+
 - [ ] Errors logged to console
 - [ ] Fetch failures logged
 - [ ] No sensitive data in logs
 
 **A10:2021 - Server-Side Request Forgery (SSRF)**:
+
 - [ ] N/A for client-side code (no server requests under user control)
 
 ## Common security mistakes
@@ -326,21 +362,25 @@ From HAP Learning Labs analysis:
 When auditing JavaScript, follow this structure:
 
 **1. Code inventory**:
+
 - List all .js files
 - List all inline `<script>` tags
 - Note external libraries/CDN scripts
 
 **2. Input sources**:
+
 - Identify URL parameters used
 - Identify form inputs
 - Identify external data sources (JSON, APIs)
 
 **3. Dangerous patterns**:
+
 - Search for: eval, Function, innerHTML, document.write
 - Check regex patterns for ReDoS
 - Identify dynamic code execution
 
 **4. Vulnerability assessment**:
+
 - Critical: Immediate security risk (none expected for educational code)
 - High: Significant vulnerability (direct XSS)
 - Medium: Potential issue (regex parsing, missing sanitization)
@@ -348,6 +388,7 @@ When auditing JavaScript, follow this structure:
 - Informational: Best practice suggestions
 
 **5. Recommendations**:
+
 - Specific fixes for each issue
 - Code examples of secure alternatives
 - Priority order for fixes
@@ -355,11 +396,13 @@ When auditing JavaScript, follow this structure:
 ## Testing procedures
 
 **Quick security check** (5 minutes):
+
 1. Search codebase for: `eval(`, `Function(`, `innerHTML`, `document.write`
 2. Check URL parameter usage — all validated with whitelist?
 3. Verify async operations have error handling
 
 **Full security audit** (20-30 minutes):
+
 1. Read all JavaScript files
 2. Check each function against security checklist
 3. Validate input handling patterns
@@ -367,6 +410,7 @@ When auditing JavaScript, follow this structure:
 5. Document findings in security audit report
 
 **Penetration testing** (optional):
+
 1. Try XSS payloads in URL parameters
 2. Break JSON structure, verify graceful failure
 3. Deny browser permissions, verify fallbacks work
@@ -383,5 +427,5 @@ When auditing JavaScript, follow this structure:
 
 **Skill version**: 1.0
 **Last updated**: October 2025
-**Source**: HAP JavaScript Security Audit + easter-egg.js security patterns
+**Source**: HAP JavaScript Security Audit + project JavaScript security patterns
 **Standard**: OWASP Top 10 (2021)
