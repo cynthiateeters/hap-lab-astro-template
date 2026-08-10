@@ -92,6 +92,35 @@ All colors must use **hsl() format** — never hex or rgb. Use "CSS custom prope
 - `.hap-note-callout--grace` — Blue-tinted variant of `.hap-note-callout` for Grace Hopper's precise, technical notes
 - `.challenge-box` — Teal-bordered box for hands-on activities and exercises (used in Station 6 template)
 
+### Long tokens and horizontal overflow
+
+The end of `global.css` carries a block that stops file paths, error names, and
+function names from widening the page on a phone. Do not remove it, and add a
+new card grid's children to its `min-width: 0` list when you add a card grid.
+
+Three things had to be true at once, which is why the block looks redundant:
+
+- `body { overflow-wrap: break-word }` gives a long token in a `<strong>` or a
+  `<p>` a break opportunity it otherwise has none of.
+- `min-width: 0` on the **children** of each card grid. A grid or flex item
+  defaults to `min-width: auto`, which resolves to min-content, so it refuses
+  to shrink below its longest token and its column grows to match. Setting
+  this on the container does nothing, because the container is not the item
+  that refuses to shrink. `.tip-card` is the trap here: it is itself a grid,
+  and the unclassed `<div>` inside each tip is the item that fails.
+- `overflow-wrap: anywhere` on card headings and paragraphs. Only `anywhere`
+  reduces the min-content width that sized the column. `break-word` wraps the
+  text and leaves the column exactly as wide.
+
+Block code is deliberately excluded from wrapping. It scrolls instead, because
+breaking a command across lines would misrepresent what to type.
+
+**Check overflow before calling a page done.** In the browser,
+`document.documentElement.scrollWidth - document.documentElement.clientWidth`
+should be 0 at 320px and 375px. Measuring an element's `getBoundingClientRect`
+is misleading on its own: anything inside a container with `overflow: auto` is
+scrolling correctly and contributes nothing to page width.
+
 ### External links
 
 All external `<a href="https://...">` links must include `target="_blank" rel="noopener noreferrer"`.
